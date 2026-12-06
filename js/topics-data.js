@@ -1,6 +1,41 @@
 /* Topics Content Data */
 const topicsData = [
     {
+        "date": "2026/12/04",
+        "dateType": "掲載日",
+        "content": "電子納税等の利用制限について",
+        "url": "https://www.e-tax.nta.go.jp/topics/2026/topics_20261204_nozeitetsuzuki.htm",
+        "addedAt": "2026-12-06T14:56:21+09:00"
+    },
+    {
+        "date": "2026/12/01",
+        "dateType": "掲載日",
+        "content": "令和８年分　確定申告特集（準備編）ページの更新",
+        "url": "https://www.nta.go.jp/taxes/shiraberu/shinkoku/tokushu/index.htm",
+        "addedAt": "2026-12-06T14:56:21+09:00"
+    },
+    {
+        "date": "2026/12/01",
+        "dateType": "掲載日",
+        "content": "令和８年分確定申告期の確定申告会場のお知らせ",
+        "url": "https://www.nta.go.jp/information/other/data/r08/kakushin_kaijo/index.htm",
+        "addedAt": "2026-12-06T14:56:21+09:00"
+    },
+    {
+        "date": "2026/11/30",
+        "dateType": "掲載日",
+        "content": "令和８年10月１日以後現金等により決済される輸出免税要件の見直しについて",
+        "url": "https://www.nta.go.jp/publication/pamph/01.htm#a0026011-074",
+        "addedAt": "2026-12-06T14:56:21+09:00"
+    },
+    {
+        "date": "2026/11/26",
+        "dateType": "発出日",
+        "content": "「令和8年分の類似業種比準価額計算上の業種目及び業種目別株価等について」の一部改正について（法令解釈通達）",
+        "url": "https://www.nta.go.jp/law/tsutatsu/kobetsu/hyoka/r08/2612_01/index.htm",
+        "addedAt": "2026-12-06T14:56:21+09:00"
+    },
+    {
         "date": "2026/11/27",
         "dateType": "掲載日",
         "content": "「免税事業者が課税事業者となる場合などの実務上の留意点」を掲載しました（消費税率引下げ特設サイト）",
@@ -104,7 +139,10 @@ const topicsData = [
         "content": "年末調整手続の電子化及び年調ソフト等に関するよくある質問（FAQ）令和８年10月改訂版",
         "url": "https://www.nta.go.jp/users/gensen/nenmatsu/nencho_pamph.htm",
         "addedAt": "2026-10-17T12:22:09+09:00"
-    },
+    }
+];
+
+const topicsArchiveData = topicsData.concat([
     {
         "date": "2026/10/13",
         "dateType": "掲載日",
@@ -138,10 +176,7 @@ const topicsData = [
         "dateType": "掲載日",
         "content": "所得税徴収高計算書（源泉所得税の納付書）の送付に関するお知らせ",
         "url": "https://www.nta.go.jp/users/gensen/index.htm"
-    }
-];
-
-const topicsArchiveData = topicsData.concat([
+    },
     {
         "date": "2026/10/06",
         "dateType": "掲載日",
