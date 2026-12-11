@@ -43,6 +43,7 @@
             step: 0,
             year: R.years[0],
             personTab: initialPerson(),
+            ageTab: { birth: emptyBirth() },
             self: {
                 salary: '', otherIncome: '', handbook: 'none', grade: '',
                 marital: 'married', commonLawSpouse: false, workingStudent: false
@@ -329,8 +330,12 @@
         STEPS.forEach(function (label, i) {
             var cls = i < state.step ? 'is-done' : i === state.step ? 'is-active' : '';
             var skipped = (i === 1 && !isMarried());
-            html += '<li class="nencho-step ' + cls + '" data-goto="' + i + '">' + label +
-                (skipped && i < state.step ? '<br><span style="font-size:0.7em">（なし）</span>' : '') + '</li>';
+            // 番号を押すとどのステップにも直接移動できる（配偶者なしのときの「配偶者」だけは移動不可）
+            var jump = (i !== state.step && !skipped);
+            html += '<li class="nencho-step ' + cls + (jump ? ' is-jump' : '') + (skipped ? ' is-skipped' : '') + '" data-goto="' + i + '"' +
+                (jump ? ' role="button" tabindex="0" aria-label="' + (i + 1) + '：' + label.replace(/<br>/g, '') + 'へ移動"' : '') +
+                (i === state.step ? ' aria-current="step"' : '') + '>' + label +
+                (skipped ? '<br><span style="font-size:0.7em">（なし）</span>' : '') + '</li>';
         });
         return html + '</ol>';
     }
@@ -596,12 +601,13 @@
         return '<div class="nencho-tabs" role="tablist">' +
             '<button type="button" role="tab" class="nencho-tab' + (state.view === 'household' ? ' is-active' : '') + '" data-view="household" aria-selected="' + (state.view === 'household') + '">世帯の控除額<small>本人・家族・保険料をまとめて計算</small></button>' +
             '<button type="button" role="tab" class="nencho-tab' + (state.view === 'person' ? ' is-active' : '') + '" data-view="person" aria-selected="' + (state.view === 'person') + '">一人ひとりの判定<small>この人は何に該当し、控除はいくらか</small></button>' +
+            '<button type="button" role="tab" class="nencho-tab' + (state.view === 'age' ? ' is-active' : '') + '" data-view="age" aria-selected="' + (state.view === 'age') + '">年齢の判定<small>生年月日から年齢と区分を確認</small></button>' +
             (window.NenchoLinks ? '<button type="button" role="tab" class="nencho-tab' + (state.view === 'guide' ? ' is-active' : '') + '" data-view="guide" aria-selected="' + (state.view === 'guide') + '">年末調整のしかた<small>国税庁の該当ページを開く</small></button>' : '') +
             '</div>';
     }
 
     function clearBar() {
-        var label = state.view === 'person' ? '「一人ひとりの判定」' : '「世帯の控除額」';
+        var label = state.view === 'person' ? '「一人ひとりの判定」' : state.view === 'age' ? '「年齢の判定」' : '「世帯の控除額」';
         return '<div class="nencho-clearbar">' +
             (state.confirmReset
                 ? '<span class="nencho-confirm">' + label + 'の入力内容をすべて消去しますか？ ' +
@@ -766,7 +772,60 @@
     }
     window.addEventListener('scroll', syncTopButton, { passive: true });
 
+    // ---------------- 年齢の判定（生年月日だけで年齢と年齢区分を確認） ----------------
+    function eraDate(y, m, d) {
+        return y + '年（' + wareki(y) + '）' + m + '月' + d + '日';
+    }
+
+    function renderAgeView() {
+        var year = Number(state.year);
+        var rl = R.RULES[year];
+        var b = state.ageTab.birth;
+        var age = R.ageAtYearEnd(birthToInput(b), year);
+        var yearOpts = R.years.map(function (y) {
+            return '<option value="' + y + '"' + (year === y ? ' selected' : '') + '>' + R.RULES[y].label + '</option>';
+        }).join('');
+        var html = '<div class="nencho-panel">' +
+            '<h3>年齢の判定</h3>' +
+            '<p class="nencho-lead">生年月日を選ぶと、' + rl.judgeDateLabel + '時点の年齢と、年末調整で使う年齢区分が分かります。</p>' +
+            '<div class="nencho-field"><label class="nencho-label" for="f-year3">対象年分</label>' +
+            '<select class="nencho-select" id="f-year3" data-path="year" data-rerender="1" style="max-width:260px">' + yearOpts + '</select></div>' +
+            dateField('ageTab.birth', '生年月日', '年だけでも判定できます。1月生まれの方は日も選んでください。');
+
+        if (age != null) {
+            var checks = [
+                ['16歳未満', age < 16, '扶養控除の対象外（年少扶養親族）。障害者控除・所得金額調整控除・生命保険料控除の特例の判定には使います'],
+                ['16歳以上', age >= 16, '控除対象扶養親族になれる年齢（一般の扶養控除 ' + man(rl.dependent.general) + '）'],
+                ['19歳以上23歳未満', age >= 19 && age < 23, '特定扶養親族（' + man(rl.dependent.specific) + '）・特定親族特別控除の年齢'],
+                ['23歳未満', age < 23, '所得金額調整控除（子ども等）' + (rl.lifeInsurance.generalNewCapWithYoungDependent ? '・生命保険料控除の特例' : '') + 'の年齢要件'],
+                ['70歳以上', age >= 70, '老人扶養親族（' + man(rl.dependent.elderly) + '、同居老親等は' + man(rl.dependent.elderlyParent) + '）・老人控除対象配偶者（' + man(rl.spouse[0][2]) + '）']
+            ];
+            html += '<div class="nencho-total compact" style="margin-top:6px"><div class="caption">' + rl.judgeDateLabel + '時点の年齢</div>' +
+                '<div class="amount">' + age + '<small>歳</small></div>' +
+                (age < 0 ? '<div class="sub">対象年分より後の生まれです</div>' : '') + '</div>' +
+                '<h4 class="nencho-result-title">年齢区分</h4><ul class="nencho-cats">';
+            checks.forEach(function (c) {
+                html += '<li class="nencho-cat' + (c[1] ? ' is-ok' : '') + '"><span class="mark">' + (c[1] ? '✓' : '－') + '</span>' +
+                    '<div><div class="cat-label">' + c[0] + '</div><div class="cat-reason">' + esc(c[2]) + '</div></div></li>';
+            });
+            html += '</ul><p class="nencho-help" style="margin-top:8px">年齢だけの判定です。実際に控除を受けられるかは、所得や生計を一にしているかなどの要件も確認してください（「一人ひとりの判定」タブで確認できます）。</p>';
+        }
+
+        // 生年月日の早見表（年齢区分の境目）
+        html += '<h4 class="nencho-result-title">' + rl.label + 'の生年月日早見表</h4><table class="nencho-table nencho-age-table">' +
+            '<tr><td>16歳以上<small>控除対象扶養親族</small></td><td>' + eraDate(year - 15, 1, 1) + ' 以前生まれ</td></tr>' +
+            '<tr><td>19歳以上23歳未満<small>特定扶養親族・特定親族</small></td><td>' + eraDate(year - 22, 1, 2) + ' 〜<br>' + eraDate(year - 18, 1, 1) + ' 生まれ</td></tr>' +
+            '<tr><td>23歳未満<small>所得金額調整控除など</small></td><td>' + eraDate(year - 22, 1, 2) + ' 以後生まれ</td></tr>' +
+            '<tr><td>70歳以上<small>老人扶養親族・老人控除対象配偶者</small></td><td>' + eraDate(year - 69, 1, 1) + ' 以前生まれ</td></tr>' +
+            '</table><p class="nencho-help" style="margin-top:8px">年齢は誕生日の前日に1つ増えるため、1月1日生まれの方は前年12月31日に年齢が上がります。</p></div>';
+        return html;
+    }
+
     function render() {
+        if (state.view === 'age') {
+            app.innerHTML = tabBar() + clearBar() + renderAgeView();
+            return;
+        }
         if (state.view === 'guide' && window.NenchoLinks) {
             app.innerHTML = tabBar() + renderGuideView();
             applyGuideFilter();
@@ -953,32 +1012,35 @@
             else if (action === 'reset-cancel') { state.confirmReset = false; render(); }
             else if (action === 'reset-confirm') {
                 // 開いているタブの入力だけを消去する（対象年分と、もう一方のタブの入力は残す）
-                if (state.view === 'person') {
-                    state.personTab = initialPerson();
+                if (state.view === 'person' || state.view === 'age') {
+                    if (state.view === 'person') state.personTab = initialPerson();
+                    else state.ageTab = { birth: emptyBirth() };
                     state.confirmReset = false;
                     render();
                     window.scrollTo({ top: 0, behavior: 'smooth' });
                 } else {
-                    var keep = { year: state.year, personTab: state.personTab };
+                    var keep = { year: state.year, personTab: state.personTab, ageTab: state.ageTab };
                     state = initialState();
                     state.year = keep.year;
                     state.personTab = keep.personTab;
+                    state.ageTab = keep.ageTab;
                     goTo(0);
                 }
             }
             return;
         }
-        var stepEl = e.target.closest('.nencho-step.is-done');
-        if (stepEl) {
-            var target = Number(stepEl.getAttribute('data-goto'));
-            if (target === 1 && !isMarried()) target = 0;
-            goTo(target);
-        }
+        var stepEl = e.target.closest('.nencho-step.is-jump');
+        if (stepEl) goTo(Number(stepEl.getAttribute('data-goto')));
     });
 
     app.addEventListener('keydown', function (e) {
         // 日本語IMEの変換確定Enter（isComposing / keyCode 229）は無視する
         if (e.isComposing || e.keyCode === 229) return;
+        if ((e.key === 'Enter' || e.key === ' ') && e.target.classList && e.target.classList.contains('is-jump')) {
+            e.preventDefault();
+            goTo(Number(e.target.getAttribute('data-goto')));
+            return;
+        }
         if (e.key === 'Enter' && e.target.tagName === 'INPUT' && e.target.type === 'text') {
             e.preventDefault();
             e.target.blur();
@@ -1022,7 +1084,7 @@
     document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'hidden') saveUi(); });
 
     var saved = loadUi();
-    if (saved && (saved.view === 'guide' || saved.view === 'person' || saved.view === 'household')) {
+    if (saved && (saved.view === 'guide' || saved.view === 'person' || saved.view === 'household' || saved.view === 'age')) {
         if (saved.view === 'guide' && !window.NenchoLinks) saved.view = 'household';
         state.view = saved.view;
         state.guideFilter = saved.guideFilter || '';
