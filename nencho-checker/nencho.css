@@ -170,9 +170,20 @@ button, input, select { font-family: inherit; }
     box-shadow: 0 0 0 5px rgba(92, 148, 110, 0.18);
 }
 
-.nencho-step.is-done {
+.nencho-step.is-jump {
     cursor: pointer;
 }
+
+.nencho-step.is-jump:hover::before,
+.nencho-step.is-jump:focus-visible::before {
+    box-shadow: 0 0 0 4px rgba(92, 148, 110, 0.28);
+    background: var(--color-primary);
+    color: #fff;
+}
+
+.nencho-step.is-jump:hover { color: var(--color-primary); }
+.nencho-step.is-jump:focus-visible { outline: none; }
+.nencho-step.is-skipped { opacity: 0.55; }
 
 /* ---- パネル ---- */
 .nencho-panel {
@@ -832,6 +843,10 @@ button, input, select { font-family: inherit; }
     border-color: #c0392b;
 }
 
+.nencho-age-table td { vertical-align: middle; line-height: 1.6; }
+.nencho-age-table td:first-child { font-weight: 700; width: 42%; }
+.nencho-age-table td small { display: block; font-weight: 400; font-size: 0.75rem; color: var(--color-text-light); }
+
 /* ---- ICS 配扶養区分 ---- */
 .nencho-ics {
     margin-top: 8px;
@@ -1144,13 +1159,14 @@ button, input, select { font-family: inherit; }
 @media (max-width: 768px) {
     .nencho-person-layout { grid-template-columns: minmax(0, 1fr); }
     #person-result { position: static; max-height: none; }
-    .nencho-tabs { gap: 3px; padding: 4px; overflow: hidden; }
+    /* タブが4つあるので、スマホ幅では2列×2段に並べる */
+    .nencho-tabs { gap: 3px; padding: 4px; overflow: hidden; flex-wrap: wrap; }
     .nencho-tab {
         /* 画面幅に比例（3タブ合計22文字が必ず収まる大きさ）。端末の文字サイズ設定の影響も受けにくい */
-        font-size: clamp(9px, 3.15vw, 14px);
-        padding: 10px 2px;
+        font-size: clamp(11px, 3.6vw, 15px);
+        padding: 9px 2px;
         white-space: nowrap;
-        flex: 1 1 auto;
+        flex: 1 1 calc(50% - 3px);
         min-width: 0;
         letter-spacing: 0;
     }
