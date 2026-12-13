@@ -1,6 +1,20 @@
 /* Topics Content Data */
 const topicsData = [
     {
+        "date": "2026/11/30",
+        "dateType": "掲載日",
+        "content": "e-Taxソフトの不具合に伴う更新について",
+        "url": "https://www.e-tax.nta.go.jp/topics/2026/topics_20261130_e-taxsoft.htm",
+        "addedAt": "2026-12-13T17:21:05+09:00"
+    },
+    {
+        "date": "2026/11/30",
+        "dateType": "掲載日",
+        "content": "e-Tax仕様書等（消費税率引下げ対応）の掲載について【令和9年5月24日受付開始予定】",
+        "url": "https://www.e-tax.nta.go.jp/topics/2026/topics_20261130_shiyo_shohihikisage.htm",
+        "addedAt": "2026-12-13T17:21:05+09:00"
+    },
+    {
         "date": "2026/12/04",
         "dateType": "掲載日",
         "content": "電子納税等の利用制限について",
@@ -125,7 +139,10 @@ const topicsData = [
         "content": "e-Taxを装った不審なメール等にご注意ください（更新）",
         "url": "https://www.e-tax.nta.go.jp/topics/2024/topics_hushinmail.htm",
         "addedAt": "2026-10-17T12:22:09+09:00"
-    },
+    }
+];
+
+const topicsArchiveData = topicsData.concat([
     {
         "date": "2026/10/15",
         "dateType": "掲載日",
@@ -139,10 +156,7 @@ const topicsData = [
         "content": "年末調整手続の電子化及び年調ソフト等に関するよくある質問（FAQ）令和８年10月改訂版",
         "url": "https://www.nta.go.jp/users/gensen/nenmatsu/nencho_pamph.htm",
         "addedAt": "2026-10-17T12:22:09+09:00"
-    }
-];
-
-const topicsArchiveData = topicsData.concat([
+    },
     {
         "date": "2026/10/13",
         "dateType": "掲載日",
