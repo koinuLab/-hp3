@@ -1,6 +1,170 @@
 /* Topics Content Data */
 const topicsData = [
     {
+        "date": "2026/12/23",
+        "dateType": "掲載日",
+        "content": "暗号資産等に関する税務上の取扱い及び計算書について（令和8年12月）",
+        "url": "https://www.nta.go.jp/publication/pamph/shotoku/kakuteishinkokukankei/kasoutuka/index.htm",
+        "addedAt": "2026-12-23T17:43:01+09:00"
+    },
+    {
+        "date": "2026/12/23",
+        "dateType": "発出日",
+        "content": "「消費税法等の施行に伴う法人税の取扱いについて」等の一部改正について（法令解釈通達）",
+        "url": "https://www.nta.go.jp/law/tsutatsu/kobetsu/hojin/kaisei/261223/index.htm",
+        "addedAt": "2026-12-23T17:43:01+09:00"
+    },
+    {
+        "date": "2026/12/23",
+        "dateType": "発出日",
+        "content": "「消費税法等の施行に伴う所得税の取扱いについて」等の一部改正について（法令解釈通達）",
+        "url": "https://www.nta.go.jp/law/tsutatsu/kobetsu/shotoku/shinkoku/kaisei/2612/index.htm",
+        "addedAt": "2026-12-23T17:43:01+09:00"
+    },
+    {
+        "date": "2026/12/21",
+        "dateType": "発出日",
+        "content": "貸付用不動産の評価について（法令解釈通達）",
+        "url": "https://www.nta.go.jp/law/tsutatsu/kobetsu/hyoka/261200/index.htm",
+        "addedAt": "2026-12-23T17:43:01+09:00"
+    },
+    {
+        "date": "2026/12/21",
+        "dateType": "掲載日",
+        "content": "システム更改と事務処理の状況について",
+        "url": "https://www.nta.go.jp/information/system-info/0026012-084_01.htm",
+        "addedAt": "2026-12-23T17:43:01+09:00"
+    },
+    {
+        "date": "2026/12/21",
+        "dateType": "掲載日",
+        "content": "「システム関係情報」の開設について",
+        "url": "https://www.nta.go.jp/information/system-info/index.htm",
+        "addedAt": "2026-12-23T17:43:01+09:00"
+    },
+    {
+        "date": "2026/12/21",
+        "dateType": "掲載日",
+        "content": "令和9年1月以降のNISA口座開設に係る確認期間について",
+        "url": "https://www.nta.go.jp/users/gensen/nisa/index.htm",
+        "addedAt": "2026-12-23T17:43:01+09:00"
+    },
+    {
+        "date": "2026/12/18",
+        "dateType": "発出日",
+        "content": "令和９年４月１日以後に行われる飲食料品の譲渡に適用される消費税率等に関する取扱いについて（法令解釈通達）",
+        "url": "https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/zeiritsuhikisage.htm#tsutatsu",
+        "addedAt": "2026-12-23T17:43:01+09:00"
+    },
+    {
+        "date": "2026/12/18",
+        "dateType": "掲載日",
+        "content": "「飲食料品に係る２年間の消費税率引下げに関するＱ＆Ａ」の更新（令和８年12月改訂）",
+        "url": "https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/zeiritsuhikisage.htm#qa",
+        "addedAt": "2026-12-23T17:43:01+09:00"
+    },
+    {
+        "date": "2026/12/18",
+        "dateType": "掲載日",
+        "content": "令和９年版源泉徴収のしかた",
+        "url": "https://www.nta.go.jp/publication/pamph/gensen/shikata_r09/01.htm",
+        "addedAt": "2026-12-23T17:43:01+09:00"
+    },
+    {
+        "date": "2026/12/18",
+        "dateType": "掲載日",
+        "content": "令和９年版源泉徴収のあらまし",
+        "url": "https://www.nta.go.jp/publication/pamph/gensen/aramashi2027/index.htm",
+        "addedAt": "2026-12-23T17:43:01+09:00"
+    },
+    {
+        "date": "2026/12/18",
+        "dateType": "発出日",
+        "content": "「源泉所得税及び復興特別所得税の不納付加算税の取扱いについて」の一部改正について（事務運営指針）",
+        "url": "https://www.nta.go.jp/law/jimu-unei/shotoku/gensen/kaisei/261218-2/index.htm",
+        "addedAt": "2026-12-23T17:43:01+09:00"
+    },
+    {
+        "date": "2026/12/18",
+        "dateType": "発出日",
+        "content": "「源泉所得税及び復興特別所得税の重加算税の取扱いについて」の一部改正について（事務運営指針）",
+        "url": "https://www.nta.go.jp/law/jimu-unei/shotoku/gensen/kaisei/261218/index.htm",
+        "addedAt": "2026-12-23T17:43:01+09:00"
+    },
+    {
+        "date": "2026/12/18",
+        "dateType": "掲載日",
+        "content": "国税庁やe-Taxから送信するメールへのシンボルマーク等の表示について",
+        "url": "https://www.nta.go.jp/information/attention/attention.htm#a5",
+        "addedAt": "2026-12-23T17:43:01+09:00"
+    },
+    {
+        "date": "2026/12/16",
+        "dateType": "掲載日",
+        "content": "令和8年分贈与税の申告のしかた",
+        "url": "https://www.nta.go.jp/taxes/tetsuzuki/shinsei/shinkoku/zoyo/tebiki2026/01.htm",
+        "addedAt": "2026-12-23T17:43:01+09:00"
+    },
+    {
+        "date": "2026/12/16",
+        "dateType": "掲載日",
+        "content": "令和8年分贈与税の申告書等の様式一覧",
+        "url": "https://www.nta.go.jp/taxes/tetsuzuki/shinsei/shinkoku/zoyo/yoshiki2026/01.htm",
+        "addedAt": "2026-12-23T17:43:01+09:00"
+    },
+    {
+        "date": "2026/12/16",
+        "dateType": "発出日",
+        "content": "「法人課税関係の申請、届出等の様式の制定について」の一部改正について（法令解釈通達）",
+        "url": "https://www.nta.go.jp/law/tsutatsu/kobetsu/hojin/kaisei/261216/index.htm",
+        "addedAt": "2026-12-23T17:43:01+09:00"
+    },
+    {
+        "date": "2026/12/14",
+        "dateType": "掲載日",
+        "content": "e-Taxにより徴収高計算書の提出等ができなかった方へ",
+        "url": "https://www.e-tax.nta.go.jp/topics/2026/topics_20261214.htm",
+        "addedAt": "2026-12-23T17:43:01+09:00"
+    },
+    {
+        "date": "2026/12/14",
+        "dateType": "掲載日",
+        "content": "令和７事務年度における所得税及び消費税調査等の状況について（令和８年12月）",
+        "url": "https://www.nta.go.jp/information/release/kokuzeicho/2026/shotoku_shohi/index.htm",
+        "addedAt": "2026-12-23T17:43:01+09:00"
+    },
+    {
+        "date": "2026/12/11",
+        "dateType": "発出日",
+        "content": "「所得税基本通達の制定について」の一部改正について（法令解釈通達）",
+        "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/kaisei/261211/index.htm",
+        "addedAt": "2026-12-23T17:43:01+09:00"
+    }
+];
+
+const topicsArchiveData = topicsData.concat([
+    {
+        "date": "2026/12/11",
+        "dateType": "発出日",
+        "content": "法人税基本通達の一部改正について（法令解釈通達）",
+        "url": "https://www.nta.go.jp/law/tsutatsu/kihon/hojin/kaisei/2612xx/index.htm",
+        "addedAt": "2026-12-23T17:43:01+09:00"
+    },
+    {
+        "date": "2026/12/11",
+        "dateType": "発出日",
+        "content": "「租税特別措置法に係る所得税の取扱い《源泉所得税関係》について」の一部改正について（法令解釈通達）",
+        "url": "https://www.nta.go.jp/law/tsutatsu/kobetsu/shotoku/sochiho/kaisei/2612xx/index.htm",
+        "addedAt": "2026-12-23T17:43:01+09:00"
+    },
+    {
+        "date": "2026/12/03",
+        "dateType": "発出日",
+        "content": "「申告書等閲覧サービスの実施について」の一部改正について（事務運営指針）",
+        "url": "https://www.nta.go.jp/law/jimu-unei/sonota/kaisei/261203/index.htm",
+        "addedAt": "2026-12-23T17:43:01+09:00"
+    },
+    {
         "date": "2026/11/30",
         "dateType": "掲載日",
         "content": "e-Taxソフトの不具合に伴う更新について",
@@ -139,10 +303,7 @@ const topicsData = [
         "content": "e-Taxを装った不審なメール等にご注意ください（更新）",
         "url": "https://www.e-tax.nta.go.jp/topics/2024/topics_hushinmail.htm",
         "addedAt": "2026-10-17T12:22:09+09:00"
-    }
-];
-
-const topicsArchiveData = topicsData.concat([
+    },
     {
         "date": "2026/10/15",
         "dateType": "掲載日",
