@@ -1,6 +1,62 @@
 /* Topics Content Data */
 const topicsData = [
     {
+        "date": "2026/12/25",
+        "dateType": "発出日",
+        "content": "「所得税基本通達の制定について」の一部改正について（法令解釈通達）",
+        "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/kaisei/261225/index.htm",
+        "addedAt": "2026-12-26T12:49:59+09:00"
+    },
+    {
+        "date": "2026/12/25",
+        "dateType": "掲載日",
+        "content": "説明動画を更新しました（消費税率引下げ特設サイト）",
+        "url": "https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/zeiritsuhikisage.htm#douga",
+        "addedAt": "2026-12-26T12:49:59+09:00"
+    },
+    {
+        "date": "2026/12/24",
+        "dateType": "発出日",
+        "content": "相続税法基本通達等の一部改正について（法令解釈通達）",
+        "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/sozoku/kaisei/261200/index.htm",
+        "addedAt": "2026-12-26T12:49:59+09:00"
+    },
+    {
+        "date": "2026/12/24",
+        "dateType": "掲載日",
+        "content": "相続税法基本通達等の一部改正について（法令解釈通達）のあらまし（情報）",
+        "url": "https://www.nta.go.jp/law/joho-zeikaishaku/sozoku/r0812/index.htm",
+        "addedAt": "2026-12-26T12:49:59+09:00"
+    },
+    {
+        "date": "2026/12/24",
+        "dateType": "掲載日",
+        "content": "「税務調査手続に関するＦＡＱ（税理士向け）」の改訂",
+        "url": "https://www.nta.go.jp/information/other/data/h24/nozeikankyo/zeirishi.htm",
+        "addedAt": "2026-12-26T12:49:59+09:00"
+    },
+    {
+        "date": "2026/12/24",
+        "dateType": "掲載日",
+        "content": "令和７事務年度における相続税の調査等の状況（令和８年12月）",
+        "url": "https://www.nta.go.jp/information/release/kokuzeicho/2026/sozoku_chosa/index.htm",
+        "addedAt": "2026-12-26T12:49:59+09:00"
+    },
+    {
+        "date": "2026/12/22",
+        "dateType": "発出日",
+        "content": "「国税通則法第７章の２（国税の調査）等関係通達の制定について」の一部改正について（法令解釈通達）",
+        "url": "https://www.nta.go.jp/law/tsutatsu/kobetsu/zeimuchosa/kaisei/2612/index.htm",
+        "addedAt": "2026-12-26T12:49:59+09:00"
+    },
+    {
+        "date": "2026/12/18",
+        "dateType": "掲載日",
+        "content": "「ALL e-Taxを、もっと簡単に。（令和８年12月）」",
+        "url": "https://www.nta.go.jp/publication/pamph/01.htm#a0026012-039",
+        "addedAt": "2026-12-26T12:49:59+09:00"
+    },
+    {
         "date": "2026/12/23",
         "dateType": "掲載日",
         "content": "暗号資産等に関する税務上の取扱い及び計算書について（令和8年12月）",
@@ -83,7 +139,10 @@ const topicsData = [
         "content": "「源泉所得税及び復興特別所得税の不納付加算税の取扱いについて」の一部改正について（事務運営指針）",
         "url": "https://www.nta.go.jp/law/jimu-unei/shotoku/gensen/kaisei/261218-2/index.htm",
         "addedAt": "2026-12-23T17:43:01+09:00"
-    },
+    }
+];
+
+const topicsArchiveData = topicsData.concat([
     {
         "date": "2026/12/18",
         "dateType": "発出日",
@@ -139,10 +198,7 @@ const topicsData = [
         "content": "「所得税基本通達の制定について」の一部改正について（法令解釈通達）",
         "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/kaisei/261211/index.htm",
         "addedAt": "2026-12-23T17:43:01+09:00"
-    }
-];
-
-const topicsArchiveData = topicsData.concat([
+    },
     {
         "date": "2026/12/11",
         "dateType": "発出日",
