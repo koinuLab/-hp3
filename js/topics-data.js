@@ -2,6 +2,20 @@
 const topicsData = [
     {
         "date": "2026/12/25",
+        "dateType": "掲載日",
+        "content": "「国税クレジットカードお支払サイト」のメンテナンスについて",
+        "url": "https://www.nta.go.jp/taxes/tetsuzuki/shinsei/nofu-shomei/nofu/credit_nofu/index.htm",
+        "addedAt": "2026-12-29T16:56:31+09:00"
+    },
+    {
+        "date": "2026/12/25",
+        "dateType": "掲載日",
+        "content": "令和８年熊本地震により被害を受けられた方へ（相続税・贈与税に係る財産評価の概要）（令和８年12月25日）",
+        "url": "https://www.nta.go.jp/taxes/shiraberu/saigai/r8/kumamoto/index.htm",
+        "addedAt": "2026-12-29T16:56:31+09:00"
+    },
+    {
+        "date": "2026/12/25",
         "dateType": "発出日",
         "content": "「所得税基本通達の制定について」の一部改正について（法令解釈通達）",
         "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/kaisei/261225/index.htm",
@@ -125,7 +139,10 @@ const topicsData = [
         "content": "令和９年版源泉徴収のしかた",
         "url": "https://www.nta.go.jp/publication/pamph/gensen/shikata_r09/01.htm",
         "addedAt": "2026-12-23T17:43:01+09:00"
-    },
+    }
+];
+
+const topicsArchiveData = topicsData.concat([
     {
         "date": "2026/12/18",
         "dateType": "掲載日",
@@ -139,10 +156,7 @@ const topicsData = [
         "content": "「源泉所得税及び復興特別所得税の不納付加算税の取扱いについて」の一部改正について（事務運営指針）",
         "url": "https://www.nta.go.jp/law/jimu-unei/shotoku/gensen/kaisei/261218-2/index.htm",
         "addedAt": "2026-12-23T17:43:01+09:00"
-    }
-];
-
-const topicsArchiveData = topicsData.concat([
+    },
     {
         "date": "2026/12/18",
         "dateType": "発出日",
